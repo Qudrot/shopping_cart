@@ -11,10 +11,11 @@ class Catalog extends StatefulWidget {
 }
 
 class _CatalogState extends State<Catalog> {
-   
   @override
   Widget build(BuildContext context) {
     var productNotifier = Provider.of<ProductNotifier>(context);
+    // var cartNumber = productNotifier.cartNumber.toString();
+    //print("${productNotifier.cartNumber.toString()}");
     return Scaffold(
       appBar: AppBar(
         title: Text("Catalogue"),
@@ -22,34 +23,38 @@ class _CatalogState extends State<Catalog> {
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 16),
-            child: IconButton(
-              onPressed: () {
-                Navigator.pushReplacementNamed(context, "/cart");
-              },
-              icon: Icon(Icons.shopping_basket),
+            child: Badge(
+              label: Text(productNotifier.cartNumber()),
+             isLabelVisible: productNotifier.cartNumber() != "0",
+              child: IconButton(
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, "/cart");
+                },
+                icon: Icon(Icons.shopping_basket),
+              ),
             ),
           ),
         ],
       ),
 
       body: ListView.builder(
-
         itemCount: PRODUCT_DETAILS.length,
         itemBuilder: (context, index) {
           final product = PRODUCT_DETAILS[index];
-         
 
           return Card(
+            margin: EdgeInsets.all(16),
             child: ListTile(
+              contentPadding: EdgeInsets.all(8),
               title: Text(product.name),
               subtitle: Text(product.price),
-              trailing: ElevatedButton.icon(onPressed: () {
-              productNotifier.addToCart(product);
-               
-        
-              }, 
-              icon: Text("Add Item"),
-              label: Icon(Icons.add)),
+              trailing: ElevatedButton.icon(
+                onPressed: () {
+                  productNotifier.addToCart(product);
+                },
+                icon: Text("Add Item"),
+                label: Icon(Icons.add),
+              ),
             ),
           );
         },

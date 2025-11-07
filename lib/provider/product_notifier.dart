@@ -13,6 +13,12 @@ class ProductNotifier extends ChangeNotifier{
 
   List<Product> updateCart(){
     return cartItem;
+
+  }
+
+  String cartNumber(){
+    String length = cartItem.length.toString();
+    return length;
   }
 
 

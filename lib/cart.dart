@@ -16,27 +16,26 @@ class _CatalogState extends State<Cart> {
   @override
   Widget build(BuildContext context) {
     var productNotifier = Provider.of<ProductNotifier>(context);
+    List<Product> updatedCart = productNotifier.updateCart();
     return Scaffold(
       appBar: AppBar(
-        title: Text("Cart"),
-        centerTitle: true,
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.shopping_basket),
-            ),
-          ),
-        ],
+        title: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text("Cart"),
+        ),
+        leading: IconButton(onPressed: (){
+          Navigator.pushReplacementNamed(context, "/catalogue");
+        }, icon: Icon(Icons.arrow_back)),
+        //centerTitle: true,
+        
       ),
 
       body: ListView.builder(
 
-        itemCount: PRODUCT_DETAILS.length,
+        itemCount: updatedCart.length,
         itemBuilder: (context, index) {
           //final product = PRODUCT_DETAILS[index];
-          List<Product> updatedCart = productNotifier.updateCart();
+          
           final product = updatedCart[index];
          
 
